@@ -1,1 +1,3 @@
-gunicorn -b 192.168.1.104:8000 datavisapp.webapp:app
+#!/bin/sh
+# Bind address is overridable; defaults to all interfaces on port 8000.
+exec gunicorn -b "${BIND:-0.0.0.0:8000}" datavisapp.webapp:app

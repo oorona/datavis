@@ -1,1 +1,1 @@
-web: gunicorn webapp:app
+web: gunicorn datavisapp.webapp:app

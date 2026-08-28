@@ -684,7 +684,7 @@ function transformData(d){
     //console.log(data);
 }
 
-d3.json ("./static/data/wditablearray.json").then(function(d) {
+d3.json ("/static/data/wditablearray.json").then(function(d) {
 
     transformData(d);
     drawData(initYear,initSetX,initSetY);

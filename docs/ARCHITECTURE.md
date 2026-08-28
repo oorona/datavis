@@ -63,11 +63,16 @@ years before 2000 were dropped at extract time.
 ### Load and reshape
 
 `d3.json("/static/data/wditablearray.json")` fires on script load, then
-`transformData()` folds the flat array into a nested `Map` keyed by
-indicator code, then by country, so a scene switch is a map lookup rather
-than a scan. `getData(year, setX, setY)` projects that structure into the
-`curData` array of plottable points for the current frame, dropping any
-country missing either value for that year.
+`transformData()` folds the flat array into a `Map` keyed by country code.
+Each value is a small positional array — code, name, income group, region, a
+completeness flag, and a nested `Map` of indicator code to that country's
+16-year series. A scene switch is therefore a map lookup per country rather
+than a scan of 1,085 records. The completeness flag is set false as soon as
+any year in any of the country's series is empty, which is how aggregates
+and sparse reporters get held out of the drawn set.
+
+`getData(year, setX, setY)` projects that structure into the `curData` array
+of plottable points for the current frame.
 
 ### Drawing and transitions
 

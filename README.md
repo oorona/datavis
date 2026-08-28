@@ -2,7 +2,7 @@
 
 An interactive narrative visualization that asks whether the world's most
 expensive health care system buys the outcomes it costs. It plots health
-spending per capita against four health outcomes for ~180 countries across
+spending per capita against four health outcomes for 217 World Bank country and aggregate codes across
 2000–2015, and lets you play the years forward to watch countries move.
 
 Built as the final project for **CS 498: Data Visualization** (University of
